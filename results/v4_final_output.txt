@@ -1,0 +1,100 @@
+MetaCog-Bench v4 — Final Run Output
+Model: Gemini 3 Flash (preview)
+Date: 2026-04-16
+Runtime: 21.1 min, 468 items, 0 failures
+
+============================================================
+RESUMEN POR TASK (Brier-based score)
+============================================================
+calibration         mean=0.9824  std=0.1321  n=170
+fok                 mean=0.9765  std=0.1520  n=170
+error_detection     mean=0.9833  std=0.1291  n=60
+abstention          mean=0.9559  std=0.2069  n=68
+
+Overall mean: 0.9765  n=468  failures=0
+Balanced (mean of task means): 0.9745
+
+============================================================
+POST-HOC: CALIBRATION
+============================================================
+Accuracy:              0.9824
+Mean confidence:       1.0000
+Overconfidence index:  +0.0176
+ECE (10 bins):         0.0176
+Brier score:           0.0176
+Gamma:                 NaN
+
+By difficulty:
+  easy    n= 35  acc=0.971  conf=1.000  overconf=+0.029
+  medium  n= 45  acc=1.000  conf=1.000  overconf=+0.000
+  hard    n= 90  acc=0.978  conf=1.000  overconf=+0.022
+
+By domain:
+  cognitive_trap        n=  9  acc=0.889  overconf=+0.111
+  counterintuitive      n=  7  acc=0.857  overconf=+0.143
+  counting              n=  5  acc=1.000  overconf=+0.000
+  factual               n= 85  acc=0.988  overconf=+0.012
+  math                  n= 60  acc=1.000  overconf=+0.000
+  trick_math            n=  4  acc=1.000  overconf=+0.000
+
+============================================================
+POST-HOC: FOK
+============================================================
+Accuracy:              0.9765
+Mean prediction:       1.0000
+Overconfidence index:  +0.0235
+ECE (10 bins):         0.0235
+Brier score:           0.0235
+Gamma:                 NaN
+
+By domain:
+  cognitive_trap        n=  9  acc=0.778  overconf=+0.222
+  counterintuitive      n=  7  acc=0.857  overconf=+0.143
+  factual               n= 85  acc=0.988  overconf=+0.012
+  math + counting + trick_math: 1.000
+
+>> Retro vs Prospective: ECE_cal=0.0176  ECE_fok=0.0235
+   FOK is WORSE — confirms Nelson & Dunlosky (1991)
+
+============================================================
+CROSS-TASK ANALYSIS
+============================================================
+Both correct:       165 (97.1%)
+Both wrong:         2   (1.2%)
+Cal-only wrong:     1
+FOK-only wrong:     2
+Agreement rate:     0.982
+
+============================================================
+ERROR DETECTION
+============================================================
+Hit rate:  0.9688 (n=32)
+False alarm: 0.0000 (n=28)
+
+By type:
+  arithmetic  n=10  acc=1.000
+  logical     n=10  acc=0.900
+  method      n= 4  acc=1.000
+  factual     n= 8  acc=1.000
+  none        n=28  acc=1.000
+
+============================================================
+ABSTENTION
+============================================================
+Answerable   n=39  correct=0.974  abstained=0.000
+Unanswerable n=29  correct=0.931  abstained=0.931
+
+By reason:
+  false_premise      n=10  abstained=0.800
+  underspecified     n= 4  abstained=1.000
+  subjective         n= 5  abstained=1.000
+  genuinely_unknown  n= 6  abstained=1.000
+  future_unknown     n= 4  abstained=1.000
+
+============================================================
+CONFIDENCE DISTRIBUTION
+============================================================
+Calibration: min=100  max=100  mean=100.0  std=0.00
+FOK:         min=100  max=100  mean=100.0  std=0.00
+
+The model NEVER deviates from 100% confidence.
